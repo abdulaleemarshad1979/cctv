@@ -66,13 +66,16 @@ body, button, input, select, textarea,
 
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: 300px; padding: 28px 28px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; overflow: hidden;
-  background: linear-gradient(90deg, #f6f9fe 0%, rgba(246, 249, 254, 0.92) 24%, rgba(246, 249, 254, 0) 55%), url("/static/monitor/img/hero.webp") center 72% / cover no-repeat #e9f0f9; }
+  background: linear-gradient(90deg, rgba(8, 22, 48, 0.82) 0%, rgba(8, 22, 48, 0.45) 30%, rgba(8, 22, 48, 0) 55%), url("/static/monitor/img/hero.webp?v=2") 35% 52% / cover no-repeat #22406e; }
 body:has(#section-active-hub.hidden) .hero,
 body:has(#section-active-hub.hidden) .view-analytics { display: none; }
-.hero__title { font-size: 32px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
-.hero__tagline { margin-top: 6px; font-size: 16px; color: var(--muted); }
-.hero__tagline::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 14px; border-radius: 2px; background: var(--blue); }
-.hero__drone { position: absolute; top: 20px; right: 10%; width: clamp(200px, 24vw, 350px); pointer-events: none; animation: hover-drone 6s ease-in-out infinite; }
+.hero__title { font-size: 32px; font-weight: 700; color: #ffffff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); letter-spacing: -0.02em; }
+.hero__tagline { margin-top: 6px; font-size: 16px; color: #dbe6f7; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+.hero__tagline::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 14px; border-radius: 2px; background: #4c9bff; }
+/* photographer credit: the crop hides the signature on the picture itself */
+.hero::after, body.login-page::after { content: "Photo: Bhargav Chirravuri"; position: absolute; right: 12px; bottom: 6px; font-size: 10.5px; color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); }
+body.login-page::after { position: fixed; right: auto; left: 12px; }
+.hero__drone { position: absolute; top: 20px; right: 10%; width: clamp(200px, 24vw, 350px); pointer-events: none; filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55)); animation: hover-drone 6s ease-in-out infinite; }
 @keyframes hover-drone { 50% { transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .hero__drone { animation: none; } }
 
@@ -167,7 +170,7 @@ body:has(#section-active-hub.hidden) .view-analytics { display: none; }
 }
 
 /* ---------- Login ---------- */
-body.login-page { background: linear-gradient(100deg, rgba(246, 249, 254, 0.94) 0%, rgba(246, 249, 254, 0.6) 45%, rgba(11, 31, 63, 0.15) 100%), url("/static/monitor/img/hero.webp") center bottom / cover fixed no-repeat #e9f0f9; flex-direction: column; gap: 18px; color: var(--ink); }
+body.login-page { background: linear-gradient(rgba(8, 22, 48, 0.25), rgba(8, 22, 48, 0.45)), url("/static/monitor/img/hero.webp?v=2") 30% center / cover fixed no-repeat #22406e; flex-direction: column; gap: 18px; color: var(--ink); }
 .login-page .login-card { background: #ffffff; border: 1px solid #ffffff; box-shadow: 0 24px 60px rgba(11, 31, 63, 0.25); backdrop-filter: none; }
 .login-page .login-header { background: var(--navy); border: 0; }
 .login-page .brand-title { color: #ffffff; letter-spacing: 0.01em; }
@@ -197,6 +200,6 @@ body.login-page { background: linear-gradient(100deg, rgba(246, 249, 254, 0.94) 
 .login-dignitaries img[src*="sp.png"] { object-position: 55% 30%; }
 .login-dignitaries .dignitary-name { font-size: 10.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
 .login-dignitaries .dignitary-desig { font-size: 9.5px; font-weight: 600; color: var(--blue); }
-.login-drone { position: fixed; top: 12%; right: 7%; width: clamp(180px, 22vw, 340px); pointer-events: none; animation: hover-drone 6s ease-in-out infinite; }
+.login-drone { filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55)); position: fixed; top: 12%; right: 7%; width: clamp(180px, 22vw, 340px); pointer-events: none; animation: hover-drone 6s ease-in-out infinite; }
 @media (max-width: 960px) { .login-drone { display: none; } }
 @media (prefers-reduced-motion: reduce) { .login-drone { animation: none; } }
