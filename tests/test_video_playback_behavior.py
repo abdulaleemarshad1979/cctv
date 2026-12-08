@@ -218,6 +218,18 @@ def test_manual_quality_falls_back_to_auto_and_is_not_kept_forever():
     assert "Slow network — switched to Auto quality" in player
 
 
+def test_theme_asset_urls_change_whenever_the_file_changes():
+    """Same CDN rule for the theme stylesheet and the header script."""
+    import hashlib
+    dashboards = ["admin_dashboard.html", "lite_dashboard.html"]
+    for asset, pages in [("css/theme.css", dashboards + ["login.html"]), ("js/portal-header.js", dashboards)]:
+        version = hashlib.sha1((ROOT / "static/monitor" / asset).read_bytes()).hexdigest()[:10]
+        for name in pages:
+            assert f'/static/monitor/{asset}?v={version}"' in _read(name), (
+                f"{name}: run python tools/refresh_asset_versions.py"
+            )
+
+
 def test_player_script_url_changes_whenever_the_script_changes():
     """The site is behind a CDN that caches /static for hours.  A page that
     needs a newer egdms-player.js than the cached one stopped before drawing

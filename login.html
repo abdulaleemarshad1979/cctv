@@ -28,7 +28,7 @@
 
     body {
       min-height: 100vh;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "Inter", system-ui, sans-serif;
       background: radial-gradient(circle at top left, #1e293b, #0b1120 85%);
       display: flex;
       align-items: center;
@@ -294,8 +294,10 @@
       letter-spacing: 0.2px;
     }
   </style>
+  <link rel="stylesheet" href="/static/monitor/css/theme.css?v=cdf048eba1">
 </head>
-<body>
+<body class="login-page">
+  <img class="login-drone" src="/static/monitor/img/drone.webp" alt="">
   <div class="login-card">
     <div class="login-header">
       <img src="/static/monitor/img/ap_police_logo.png" alt="AP Police Logo" class="brand-logo">
@@ -326,7 +328,7 @@
       <!-- Active Role Info Banner -->
       <div id="roleInfoBanner" class="role-badge-container">
         <span class="role-badge-label" id="roleBadgeLabel">
-          <span style="width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; display: inline-block;"></span>
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block;"></span>
           Viewer Portal
         </span>
         <span class="role-badge-desc" id="roleBadgeDesc">Read-Only Live Video & Analytics</span>
@@ -374,6 +376,24 @@
     </div>
   </div>
 
+      <div class="login-dignitaries">
+        <div class="dignitary-card">
+          <img src="/static/monitor/img/cm.png?v=4" alt="Hon'ble CM Sri N. Chandrababu Naidu">
+          <div class="dignitary-name">Sri N. Chandrababu Naidu</div>
+          <div class="dignitary-desig">Hon'ble Chief Minister</div>
+        </div>
+        <div class="dignitary-card">
+          <img src="/static/monitor/img/dgp.png?v=4" alt="DGP Sri Harish Kumar Gupta, IPS">
+          <div class="dignitary-name">Sri Harish Kumar Gupta, IPS</div>
+          <div class="dignitary-desig">DGP, Andhra Pradesh</div>
+        </div>
+        <div class="dignitary-card">
+          <img src="/static/monitor/img/sp.png?v=4" alt="SP Sri D. Narasimha Kishore, IPS">
+          <div class="dignitary-name">Sri D. Narasimha Kishore, IPS</div>
+          <div class="dignitary-desig">SP, East Godavari</div>
+        </div>
+      </div>
+
   <script>
     const urlParams = new URLSearchParams(window.location.search);
     let currentRole = "viewer";
@@ -391,7 +411,7 @@
       if (role === "admin") {
         tabViewer.classList.remove("active");
         tabAdmin.classList.add("active", "admin-tab");
-        roleBadgeLabel.innerHTML = `<span style="width: 8px; height: 8px; border-radius: 50%; background: #a855f7; display: inline-block;"></span> Administrator Portal`;
+        roleBadgeLabel.innerHTML = `<span style="width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block;"></span> Administrator Portal`;
         roleBadgeDesc.textContent = "Fleet Management & Camera Controls";
         submitBtnText.textContent = "Sign In as Administrator";
         userInput.placeholder = "Enter admin username";
@@ -399,7 +419,7 @@
       } else {
         tabAdmin.classList.remove("active", "admin-tab");
         tabViewer.classList.add("active");
-        roleBadgeLabel.innerHTML = `<span style="width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; display: inline-block;"></span> Viewer Portal`;
+        roleBadgeLabel.innerHTML = `<span style="width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block;"></span> Viewer Portal`;
         roleBadgeDesc.textContent = "Read-Only Live Video & Analytics";
         submitBtnText.textContent = "Sign In to Viewer Portal";
         userInput.placeholder = "Enter viewer username";

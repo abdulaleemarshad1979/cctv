@@ -1,4 +1,4 @@
-"""Rewrite the ?v= content hash on the dashboards' /static/monitor/js scripts.
+"""Rewrite the ?v= content hash on the dashboards' /static/monitor scripts and CSS.
 
 The site sits behind a CDN that caches /static for hours, so every script URL
 carries the first 10 hex digits of the file's SHA-1; a changed script gets a
@@ -13,22 +13,22 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ["egdms-player.js"]
-PAGES = ["lite_dashboard.html", "admin_dashboard.html"]
+ASSETS = ["js/egdms-player.js", "js/portal-header.js", "css/theme.css"]
+PAGES = ["lite_dashboard.html", "admin_dashboard.html", "login.html"]
 
 
-def version(script):
-    return hashlib.sha1((ROOT / "static/monitor/js" / script).read_bytes()).hexdigest()[:10]
+def version(asset):
+    return hashlib.sha1((ROOT / "static/monitor" / asset).read_bytes()).hexdigest()[:10]
 
 
 def main():
     for page in PAGES:
         path = ROOT / page
         text = path.read_text(encoding="utf-8")
-        for script in SCRIPTS:
-            pattern = re.compile(rf'(/static/monitor/js/{re.escape(script)}\?v=)[0-9A-Za-z]+')
-            text, count = pattern.subn(rf"\g<1>{version(script)}", text)
-            print(f"{page}: {script} -> {version(script)} ({count} reference{'s' * (count != 1)})")
+        for asset in ASSETS:
+            pattern = re.compile(rf'(/static/monitor/{re.escape(asset)}\?v=)[0-9A-Za-z]+')
+            text, count = pattern.subn(rf"\g<1>{version(asset)}", text)
+            print(f"{page}: {asset} -> {version(asset)} ({count} reference{'s' * (count != 1)})")
         path.write_text(text, encoding="utf-8", newline="")
 
 

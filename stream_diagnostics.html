@@ -6,14 +6,16 @@
   <title>Stream Diagnostics — Drone Monitoring Portal</title>
   <style>
     :root {
-      --bg: #0b1120; --panel: #111a2e; --line: #1f2a44; --text: #e6ebf5; --muted: #8b97b0;
-      --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444; --info: #60a5fa;
-      --c-camera: #a78bfa; --c-network: #f59e0b; --c-ingest: #60a5fa; --c-recorder: #22d3ee;
-      --c-disk: #f472b6; --c-browser: #94a3b8; --c-analyzer: #84cc16;
+      --bg: #f4f7fb; --panel: #ffffff; --line: #e3e9f2; --text: #12213f; --muted: #55627a;
+      --ok: #0f9d58; --warn: #b45309; --bad: #b91c1c; --info: #0b69d8;
+      --c-camera: #6d28d9; --c-network: #b45309; --c-ingest: #1d4ed8; --c-recorder: #0e7490;
+      --c-disk: #be185d; --c-browser: #475569; --c-analyzer: #4d7c0f;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Inter", system-ui, sans-serif; }
+    @font-face { font-family: "Inter"; font-weight: 100 500; src: url("/static/monitor/fonts/Inter-400.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600 900; src: url("/static/monitor/fonts/Inter-600.woff2") format("woff2"); }
+    header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 16px; background: #0b1f3f; color: #ffffff; }
     h1 { font-size: 17px; margin: 0; }
     h2 { font-size: 14px; margin: 0 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
     main { padding: 16px; display: grid; gap: 16px; max-width: 1400px; margin: 0 auto; }

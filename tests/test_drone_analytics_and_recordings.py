@@ -97,7 +97,7 @@ def test_drone_analytics_and_recordings_admin_only_in_templates():
     # In Admin Dashboard
     assert "section-drone-analytics" in admin_content
     assert "section-recorded-videos" in admin_content
-    assert "Centralised Drone Monitoring Portal" in admin_content
+    assert "Drone Analytics" in admin_content
     assert "Drone Wise Analytics" in admin_content
     assert "Surveillance Video Recordings" in admin_content
     assert "recording-player-modal" in admin_content
