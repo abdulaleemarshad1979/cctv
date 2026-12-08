@@ -2257,7 +2257,7 @@
       display: none;
     }
   </style>
-  <link rel="stylesheet" href="/static/monitor/css/theme.css?v=396644343b">
+  <link rel="stylesheet" href="/static/monitor/css/theme.css?v=2ceee441a9">
 </head>
 
 <body>
@@ -2279,23 +2279,16 @@
       <!-- Section Tabs: Active Hub, Drone Analytics (Image 4), Recorded Videos -->
       <div class="dashboard-views-bar">
         <button id="view-tab-active-hub" class="view-tab-btn active" onclick="switchDashboardSection('active-hub')">
-          <svg style="width: 15px; height: 15px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 3l10 9h-3v9h-5v-6h-4v6H5v-9H2z"/></svg>
           <span>Active Hub</span>
           <span class="flying-badge" data-flying-badge hidden aria-live="polite"></span>
         </button>
         <button id="view-tab-drone-analytics" class="view-tab-btn" onclick="switchDashboardSection('drone-analytics')">
-          <svg style="width: 15px; height: 15px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-          </svg>
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 11h4v10H3zM10 3h4v18h-4zM17 8h4v13h-4z"/></svg>
           <span>Drone Analytics</span>
         </button>
         <button id="view-tab-recorded-videos" class="view-tab-btn" onclick="switchDashboardSection('recorded-videos')">
-          <svg style="width: 15px; height: 15px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm6 4v8l6-4z"/></svg>
           <span>Recorded Videos</span>
         </button>
       </div>
@@ -2338,7 +2331,7 @@
 
     <!-- Hero: title and live figures -->
     <div class="hero">
-      <img class="hero__drone" src="/static/monitor/img/drone.webp" alt="">
+      <img class="hero__drone" src="/static/monitor/img/drone.webp?v=2" alt="">
       <div class="hero__top">
         <div>
           <h2 class="hero__title">Drone Monitoring Portal</h2>
