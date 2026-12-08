@@ -1,4 +1,4 @@
-// Header stats: read-only view of the dashboard's own `cameras` / `globalMode`.
+// Header stats: read-only view of the dashboard's own `cameras`.
 (function () {
   const set = (id, value) => {
     const el = document.getElementById(id);
@@ -7,13 +7,8 @@
 
   function updateStats() {
     if (!cameras.length) return;
-    const counted = globalMode === "counting"
-      ? cameras.filter(c => isCameraPlayable(c) && c.analytics_status === "active")
-      : null;
     set("stat-stations", cameras.length);
     set("stat-live", cameras.filter(isCameraPlayable).length);
-    set("stat-people", counted ? counted.reduce((sum, c) => sum + (c.people_count || 0), 0).toLocaleString("en-IN") : "—");
-    set("stat-risk", counted ? counted.filter(c => /^(alert|high|critical|stampede)$/i.test(c.comp_zone || "")).length : "—");
   }
 
   async function updateSystemStatus() {

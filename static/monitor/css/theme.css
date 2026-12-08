@@ -83,7 +83,6 @@ body:has(#section-active-hub.hidden) .view-analytics { display: none; }
 .stat__icon svg { width: 22px; height: 22px; fill: currentColor; }
 .stat__icon--live { background: #dcf7e8; }
 .stat__icon--live::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #17b26a; }
-.stat__icon--risk { background: #fff0dc; color: #d9770a; }
 .stat__value { display: block; font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .stat__label { font-size: 12px; color: var(--muted); }
 
